@@ -289,7 +289,7 @@ body[dir="rtl"] .emergency {right:auto;left:20px}
 
       <article class="service-card">
         <div class="service-img">
-          <img src="https://images.unsplash.com/photo-1576765608866-5b51046452a5?auto=format&fit=crop&w=900&q=80" alt="Home nursing">
+          <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=85" alt="Nurse providing patient care at home">
           <span class="service-icon">🤝</span>
         </div>
         <div class="service-body">
@@ -319,18 +319,6 @@ body[dir="rtl"] .emergency {right:auto;left:20px}
         <div class="service-body">
           <h3 data-en="Medical Supplies" data-ar="المستلزمات الطبية">Medical Supplies</h3>
           <p data-en="Explore medical equipment and healthcare essentials, with options to buy or rent according to your needs." data-ar="اكتشف المعدات والمستلزمات الطبية، مع خيارات الشراء أو الاستئجار حسب احتياجاتك.">Explore medical equipment and healthcare essentials, with options to buy or rent according to your needs.</p>
-          <a class="service-link" href="#contact" data-en="Explore service →" data-ar="اكتشف الخدمة ←">Explore service →</a>
-        </div>
-      </article>
-
-      <article class="service-card">
-        <div class="service-img">
-          <img src="https://images.unsplash.com/photo-1586500036706-41963de24d8b?auto=format&fit=crop&w=900&q=80" alt="Delivery service">
-          <span class="service-icon">🚚</span>
-        </div>
-        <div class="service-body">
-          <h3 data-en="Delivery Services" data-ar="خدمات التوصيل">Delivery Services</h3>
-          <p data-en="Discover convenient delivery options for healthcare-related needs and essentials." data-ar="اكتشف خيارات توصيل مريحة للاحتياجات والمستلزمات المتعلقة بالرعاية الصحية.">Discover convenient delivery options for healthcare-related needs and essentials.</p>
           <a class="service-link" href="#contact" data-en="Explore service →" data-ar="اكتشف الخدمة ←">Explore service →</a>
         </div>
       </article>
@@ -424,77 +412,4 @@ body[dir="rtl"] .emergency {right:auto;left:20px}
     <div>
       <div class="eyebrow" data-en="ABOUT CAREMATCH" data-ar="عن كيرماتش">ABOUT CAREMATCH</div>
       <h2 data-en="A better way to discover healthcare." data-ar="طريقة أفضل لاكتشاف الخدمات الصحية.">A better way to discover healthcare.</h2>
-      <p data-en="CareMatch is a healthcare services marketplace concept created to bring patients, families and healthcare providers closer together. Our goal is to make discovering and comparing healthcare options easier." data-ar="كيرماتش هي فكرة منصة تجمع الخدمات الصحية بهدف تقريب المرضى والعائلات ومقدمي الرعاية من بعضهم. هدفنا تسهيل اكتشاف الخيارات الصحية ومقارنتها.">CareMatch is a healthcare services marketplace concept created to bring patients, families and healthcare providers closer together. Our goal is to make discovering and comparing healthcare options easier.</p>
-    </div>
-  </div>
-</section>
-</main>
-
-<footer id="contact">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <a href="#home" class="logo">Care<span>Match</span></a>
-        <p data-en="Better care. Closer to you. Discover healthcare services in one place." data-ar="رعاية أفضل. أقرب إليك. اكتشف الخدمات الصحية في مكان واحد.">Better care. Closer to you. Discover healthcare services in one place.</p>
-      </div>
-      <div>
-        <h4 data-en="Explore" data-ar="استكشف">Explore</h4>
-        <div class="footer-links">
-          <a href="#services" data-en="Our Services" data-ar="خدماتنا">Our Services</a>
-          <a href="#how" data-en="How It Works" data-ar="كيف نعمل">How It Works</a>
-          <a href="#why" data-en="Why CareMatch" data-ar="لماذا كيرماتش">Why CareMatch</a>
-        </div>
-      </div>
-      <div>
-        <h4 data-en="Company" data-ar="الشركة">Company</h4>
-        <div class="footer-links">
-          <a href="#about" data-en="About Us" data-ar="من نحن">About Us</a>
-          <a href="#contact" data-en="Contact" data-ar="اتصل بنا">Contact</a>
-        </div>
-      </div>
-    </div>
-    <div class="copyright">
-      © 2026 CareMatch. <span data-en="All rights reserved." data-ar="جميع الحقوق محفوظة.">All rights reserved.</span>
-    </div>
-  </div>
-</footer>
-
-<button class="emergency" id="emergencyBtn" type="button" data-en="Emergency" data-ar="طوارئ">Emergency</button>
-
-<script>
-(function () {
-  let currentLang = "en";
-
-  function toggleLanguage() {
-    currentLang = currentLang === "en" ? "ar" : "en";
-
-    document.documentElement.lang = currentLang;
-    document.body.dir = currentLang === "ar" ? "rtl" : "ltr";
-
-    document.querySelectorAll("[data-en][data-ar]").forEach(function (element) {
-      element.innerHTML = element.getAttribute("data-" + currentLang);
-    });
-
-    const button = document.getElementById("languageBtn");
-    button.textContent = currentLang === "en" ? "العربية" : "English";
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    const button = document.getElementById("languageBtn");
-    if (button) {
-      button.addEventListener("click", toggleLanguage);
-    }
-
-    const emergency = document.getElementById("emergencyBtn");
-    if (emergency) {
-      emergency.addEventListener("click", function () {
-        alert(currentLang === "en"
-          ? "If this is a medical emergency, contact your local emergency services immediately. This demo button does not place an emergency call."
-          : "إذا كانت هذه حالة طبية طارئة، اتصل بخدمات الطوارئ المحلية فوراً. هذا الزر التجريبي لا يجري اتصالاً بالطوارئ.");
-      });
-    }
-  });
-})();
-</script>
-</body>
-</html>
+      <p data-en="CareMatch is a healthcare services marketplace concept created to bring patients, families and healthcare providers closer together. Our goal is to make discovering and comparing healthcare options easier." data-ar="كيرماتش هي فكرة منصة تج
