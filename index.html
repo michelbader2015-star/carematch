@@ -35,6 +35,7 @@ body[dir="rtl"] {font-family:'Cairo',sans-serif}
 a {text-decoration:none;color:inherit}
 button {font:inherit;cursor:pointer}
 .container {width:min(1160px,90%);margin:auto}
+
 header {
   background:rgba(255,255,255,.96);
   border-bottom:1px solid var(--border);
@@ -56,6 +57,7 @@ header {
   border-radius:30px;padding:9px 15px;
   color:var(--navy);font-weight:800;
 }
+
 .hero {
   background:linear-gradient(120deg,#071b2c 0%,#10374b 60%,#087f7b 100%);
   color:white;overflow:hidden;position:relative;
@@ -97,6 +99,7 @@ header {
   font-weight:800;box-shadow:0 10px 35px #0003;
 }
 body[dir="rtl"] .hero-tag {left:auto;right:-18px}
+
 .section {padding:85px 0}
 .section-soft {background:var(--light)}
 .section-heading {text-align:center;max-width:680px;margin:0 auto 42px}
@@ -106,6 +109,7 @@ body[dir="rtl"] .hero-tag {left:auto;right:-18px}
   line-height:1.2;margin:12px 0;color:var(--navy);
 }
 .section-heading p {color:var(--muted);font-size:15px}
+
 .services-grid {
   display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
 }
@@ -135,6 +139,7 @@ body[dir="rtl"] .service-icon {left:auto;right:15px}
   display:inline-block;margin-top:17px;
   font-size:13px;font-weight:800;color:var(--teal2);
 }
+
 .features {
   display:grid;grid-template-columns:1fr 1fr;
   gap:45px;align-items:center;
@@ -152,6 +157,7 @@ body[dir="rtl"] .service-icon {left:auto;right:15px}
   background:#dff8f3;width:24px;height:24px;
   flex:none;border-radius:50%;text-align:center;
 }
+
 .steps {
   display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
 }
@@ -166,6 +172,7 @@ body[dir="rtl"] .service-icon {left:auto;right:15px}
 }
 .step h3 {margin:17px 0 8px}
 .step p {font-size:14px;color:var(--muted)}
+
 .why-grid {
   display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
 }
@@ -176,6 +183,7 @@ body[dir="rtl"] .service-icon {left:auto;right:15px}
 .why-icon {font-size:27px}
 .why-card h3 {font-size:17px;margin:12px 0 7px}
 .why-card p {font-size:13px;color:var(--muted)}
+
 .cta {
   background:linear-gradient(110deg,#0a293c,#087e78);
   color:white;border-radius:20px;
@@ -183,6 +191,7 @@ body[dir="rtl"] .service-icon {left:auto;right:15px}
 }
 .cta h2 {font-size:clamp(28px,4vw,40px);margin-bottom:12px}
 .cta p {color:#d3e8e8;margin-bottom:23px}
+
 .about-grid {
   display:grid;grid-template-columns:1fr 1fr;gap:40px;
   align-items:center;
@@ -190,26 +199,44 @@ body[dir="rtl"] .service-icon {left:auto;right:15px}
 .about-grid img {width:100%;height:300px;object-fit:cover;border-radius:16px}
 .about-grid h2 {font-size:34px;line-height:1.2;margin:12px 0}
 .about-grid p {color:var(--muted);font-size:14px}
+
+.legal-section {padding:55px 0;background:#fff}
+.legal-section h2 {font-size:27px;margin-bottom:15px}
+.legal-section h3 {font-size:17px;margin:22px 0 7px}
+.legal-section p,.legal-section li {
+  color:var(--muted);font-size:14px;margin-bottom:10px;
+}
+.legal-section ul {padding-left:22px}
+body[dir="rtl"] .legal-section ul {padding-left:0;padding-right:22px}
+.legal-note {
+  background:#f3f8fa;border:1px solid var(--border);
+  padding:17px;border-radius:10px;margin-top:18px;
+}
+
 footer {background:#061725;color:white;padding:50px 0 20px}
 .footer-grid {
-  display:grid;grid-template-columns:2fr 1fr 1fr;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
   gap:35px;padding-bottom:35px;
 }
-footer .logo {margin-bottom:13px}
+footer .logo {margin-bottom:13px;display:inline-block}
 footer p,footer a {color:#a9bdc9;font-size:13px}
 footer h4 {margin-bottom:14px}
 .footer-links {display:grid;gap:9px}
+.footer-links a:hover {color:#6ce2d3}
 .copyright {
   border-top:1px solid #ffffff20;
   padding-top:18px;text-align:center;color:#8298a5;font-size:12px;
 }
+
 .emergency {
-  position:fixed;bottom:20px;right:20px;z-index:30;
+  position:fixed;bottom:20px;right:20px;z-index:1000;
   border:0;border-radius:50px;background:#c93636;
   color:white;padding:13px 19px;font-weight:800;
   box-shadow:0 8px 25px #0003;
 }
+.emergency:hover {background:#a92525;transform:translateY(-2px)}
 body[dir="rtl"] .emergency {right:auto;left:20px}
+
 @media(max-width:850px) {
   .navlinks {display:none}
   .hero-inner {grid-template-columns:1fr;padding:60px 0}
@@ -226,11 +253,14 @@ body[dir="rtl"] .emergency {right:auto;left:20px}
   .hero-tag {left:10px}
   body[dir="rtl"] .hero-tag {left:auto;right:10px}
   .footer-grid {grid-template-columns:1fr}
+  .emergency {bottom:15px;right:15px}
+  body[dir="rtl"] .emergency {right:auto;left:15px}
 }
 </style>
 </head>
 
 <body dir="ltr">
+
 <header>
   <div class="container nav">
     <a href="#home" class="logo">Care<span>Match</span></a>
@@ -289,7 +319,7 @@ body[dir="rtl"] .emergency {right:auto;left:20px}
 
       <article class="service-card">
         <div class="service-img">
-          <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=85" alt="Nurse providing patient care at home">
+          <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=85" alt="Home nursing">
           <span class="service-icon">🤝</span>
         </div>
         <div class="service-body">
@@ -406,10 +436,4 @@ body[dir="rtl"] .emergency {right:auto;left:20px}
   </div>
 </section>
 
-<section class="section section-soft" id="about">
-  <div class="container about-grid">
-    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=85" alt="Healthcare team">
-    <div>
-      <div class="eyebrow" data-en="ABOUT CAREMATCH" data-ar="عن كيرماتش">ABOUT CAREMATCH</div>
-      <h2 data-en="A better way to discover healthcare." data-ar="طريقة أفضل لاكتشاف الخدمات الصحية.">A better way to discover healthcare.</h2>
-      <p data-en="CareMatch is a healthcare services marketplace concept created to bring patients, families and healthcare providers closer together. Our goal is to make discovering and comparing healthcare options easier." data-ar="كيرماتش هي فكرة منصة تج
+<section class="section section-soft" 
