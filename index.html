@@ -4,458 +4,559 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
-<title>CareMatch | Healthcare Made Easier</title>
+<meta name="theme-color" content="#071e2b">
+<meta name="description" content="CareMatch connects people with healthcare professionals and services. Discover care, compare options and find the right support.">
+<title>CareMatch — Better Care Starts Here</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
 :root {
-  --navy:#153b50;
-  --teal:#159b91;
-  --mint:#e9f6f3;
-  --text:#263b49;
-  --muted:#71818c;
-  --white:#fff;
-  --bg:#f7fafb;
+  --navy:#071e2b;
+  --navy2:#0c2c3b;
+  --teal:#18b6a3;
+  --mint:#b9f2e5;
+  --white:#ffffff;
+  --paper:#f5f9f8;
+  --ink:#17313e;
+  --muted:#71838b;
+  --line:#e5eeec;
+  --shadow:0 18px 55px rgba(7,30,43,.09);
 }
-* { box-sizing:border-box; }
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
 body {
   margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  color:var(--text);
-  background:var(--bg);
+  font-family:'DM Sans',sans-serif;
+  color:var(--ink);
+  background:var(--paper);
 }
-a { text-decoration:none; color:inherit; }
-button { font:inherit; cursor:pointer; }
-header {
-  background:white;
-  position:sticky;
-  top:0;
-  z-index:10;
-  box-shadow:0 2px 15px #153b5010;
-}
-.nav {
-  max-width:1180px;
-  margin:auto;
-  padding:17px 22px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-}
-.logo {
-  font-size:25px;
-  font-weight:800;
-  color:var(--navy);
-}
-.logo span { color:var(--teal); }
-.links {
-  display:flex;
-  align-items:center;
-  gap:25px;
-  font-size:14px;
-  font-weight:600;
-}
-.links a:hover { color:var(--teal); }
-.lang {
-  border:1px solid #dce8e9;
-  background:white;
-  color:var(--navy);
-  padding:10px 15px;
-  border-radius:10px;
-  font-weight:bold;
-}
-.hero {
-  background:linear-gradient(110deg,#e9f6f3 0%,#f4f9fa 55%,#e7f1f4 100%);
-  padding:65px 22px;
-}
-.hero-inner {
-  max-width:1180px;
-  margin:auto;
-  display:grid;
-  grid-template-columns:1.05fr .95fr;
-  align-items:center;
-  gap:45px;
-}
-.eyebrow {
-  color:var(--teal);
-  font-size:13px;
-  font-weight:800;
+body[dir="rtl"] {font-family:'Cairo',sans-serif}
+a {color:inherit;text-decoration:none}
+button {font:inherit;cursor:pointer}
+img {display:block;max-width:100%}
+.container {width:min(1160px,calc(100% - 44px));margin:auto}
+.announcement {
+  background:#061823;
+  color:#c8e4df;
+  text-align:center;
+  padding:9px 15px;
+  font-size:11px;
   letter-spacing:1.5px;
-  text-transform:uppercase;
-}
-h1 {
-  color:var(--navy);
-  font-size:clamp(38px,5vw,58px);
-  line-height:1.12;
-  margin:16px 0;
-}
-.hero p {
-  color:#607582;
-  line-height:1.8;
-  font-size:17px;
-  max-width:520px;
-}
-.primary {
-  display:inline-block;
-  background:var(--teal);
-  color:white;
-  border:0;
-  padding:15px 23px;
-  border-radius:11px;
   font-weight:700;
-  margin-top:14px;
 }
-.primary:hover { background:#117e77; }
-.hero-image {
-  width:100%;
-  height:390px;
-  object-fit:cover;
-  border-radius:25px;
-  box-shadow:0 20px 45px #153b5020;
+.navbar {
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(20,60,70,.07);
 }
-section {
-  max-width:1180px;
-  margin:auto;
-  padding:65px 22px;
+.nav-inner {
+  height:78px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:25px;
 }
-.section-heading {
-  text-align:center;
-  margin-bottom:35px;
+.brand {display:flex;align-items:center;gap:10px}
+.brand-icon {
+  width:39px;height:39px;border-radius:13px;
+  background:var(--navy);
+  color:var(--mint);
+  display:grid;place-items:center;
+  font-size:23px;font-weight:800;
+  box-shadow:0 5px 15px #071e2b25;
 }
-.section-heading h2 {
+.brand-name {
+  font-family:'Manrope',sans-serif;
   color:var(--navy);
-  font-size:32px;
-  margin:0 0 12px;
+  font-size:23px;font-weight:800;letter-spacing:-1px;
 }
-.section-heading p {
-  color:var(--muted);
-  line-height:1.7;
-}
-.services {
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:17px;
-}
-.service {
-  background:white;
-  padding:25px 15px;
-  border-radius:17px;
-  text-align:center;
-  border:1px solid #edf1f2;
+.brand-name span {color:var(--teal)}
+.nav-links {display:flex;align-items:center;gap:29px}
+.nav-links a {
+  font-size:13px;font-weight:700;color:#52656d;
   transition:.2s;
 }
-.service:hover {
-  transform:translateY(-5px);
-  box-shadow:0 12px 25px #153b5010;
+.nav-links a:hover {color:var(--teal)}
+.nav-actions {display:flex;align-items:center;gap:12px}
+.lang-btn {
+  border:1px solid var(--line);background:white;
+  padding:10px 14px;border-radius:10px;
+  color:var(--navy);font-size:12px;font-weight:800;
 }
-.service .symbol {
-  width:57px;
-  height:57px;
-  margin:0 auto 15px;
-  border-radius:17px;
-  background:var(--mint);
-  display:grid;
-  place-items:center;
-  font-size:27px;
+.nav-cta,.button {
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:9px;border:0;border-radius:10px;
+  background:var(--teal);color:#062b31;
+  padding:13px 19px;font-size:13px;font-weight:800;
+  transition:.25s;
 }
-.service h3 {
-  color:var(--navy);
-  font-size:15px;
-  margin:0;
+.nav-cta:hover,.button:hover {
+  transform:translateY(-2px);
+  background:#35d2bd;
+  box-shadow:0 9px 22px #18b6a340;
 }
-.providers {
-  background:white;
-  max-width:none;
+.menu-btn {
+  display:none;border:1px solid var(--line);
+  background:white;border-radius:10px;
+  padding:10px 12px;color:var(--navy);
 }
-.providers-inner {
-  max-width:1180px;
-  margin:auto;
-}
-.provider-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:22px;
-}
-.provider {
-  border:1px solid #e9eff0;
-  border-radius:18px;
-  overflow:hidden;
-  background:white;
-}
-.provider img {
-  width:100%;
-  height:205px;
-  object-fit:cover;
-}
-.provider-content { padding:20px; }
-.provider-content h3 {
-  color:var(--navy);
-  margin:0 0 9px;
-}
-.provider-content p {
-  color:var(--muted);
-  line-height:1.6;
-  font-size:14px;
-}
-.example {
-  display:inline-block;
-  background:#fff5df;
-  color:#956b18;
-  padding:6px 9px;
-  border-radius:7px;
-  font-size:11px;
-  font-weight:bold;
-}
-.price {
-  color:var(--teal);
-  font-weight:800;
-  margin-top:14px;
-}
-.about {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  align-items:center;
-  gap:45px;
-}
-.about img {
-  width:100%;
-  height:300px;
-  object-fit:cover;
-  border-radius:22px;
-}
-.about h2 {
-  color:var(--navy);
-  font-size:32px;
-}
-.about p {
-  color:var(--muted);
-  line-height:1.9;
-}
-.cta {
+.hero {
+  position:relative;overflow:hidden;
   background:var(--navy);
   color:white;
-  max-width:none;
-  text-align:center;
-  padding:55px 22px;
+  padding:82px 0 75px;
 }
-.cta h2 { font-size:30px; }
-.cta p { color:#d4e1e6; line-height:1.7; }
-footer {
-  background:#102f40;
-  color:#d5e3e7;
-  text-align:center;
-  padding:27px 15px;
-  font-size:13px;
+.hero:before {
+  content:"";position:absolute;
+  width:650px;height:650px;border-radius:50%;
+  background:radial-gradient(circle,#0d786f45,transparent 68%);
+  top:-330px;right:-140px;pointer-events:none;
 }
-footer strong { color:white; }
-[dir="rtl"] { text-align:right; }
-[dir="rtl"] .section-heading { text-align:center; }
-[dir="rtl"] .hero p { margin-right:0; }
-@media(max-width:850px) {
-  .hero-inner { grid-template-columns:1fr; }
-  .hero-image { height:300px; }
-  .services { grid-template-columns:repeat(2,1fr); }
-  .provider-grid { grid-template-columns:1fr 1fr; }
-  .about { grid-template-columns:1fr; }
-  .links { gap:12px; }
+.hero:after {
+  content:"";position:absolute;
+  width:420px;height:420px;border-radius:50%;
+  border:1px solid #ffffff12;
+  bottom:-300px;left:36%;pointer-events:none;
 }
-@media(max-width:540px) {
-  .nav { flex-wrap:wrap; }
-  .links {
-    order:3;
-    width:100%;
-    justify-content:space-between;
-    font-size:13px;
+.hero-grid {
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1fr 1.02fr;
+  align-items:center;gap:65px;
+}
+.hero-copy {max-width:520px}
+.eyebrow {
+  display:inline-flex;align-items:center;gap:10px;
+  color:var(--mint);font-size:11px;
+  font-weight:800;letter-spacing:2px;
+  text-transform:uppercase;
+}
+.eyebrow:before {
+  content:"";width:25px;height:2px;background:var(--teal);
+}
+.hero h1 {
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(45px,5.5vw,69px);
+  line-height:1.07;letter-spacing:-3px;
+  margin:22px 0 21px;font-weight:800;
+}
+.hero h1 span {color:var(--mint)}
+.hero-copy>p {
+  color:#b4c7cd;font-size:16px;
+  line-height:1.9;max-width:470px;margin:0 0 27px;
+}
+.hero-buttons {display:flex;gap:13px;flex-wrap:wrap}
+.button-outline {
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid #ffffff42;color:white;
+  padding:13px 19px;border-radius:10px;
+  font-size:13px;font-weight:700;
+  transition:.2s;
+}
+.button-outline:hover {background:#ffffff12}
+.hero-note {
+  display:flex;align-items:center;gap:11px;
+  color:#a9c0c6;font-size:11px;margin-top:28px;
+}
+.status-dot {
+  width:8px;height:8px;border-radius:50%;
+  background:#55ddbc;box-shadow:0 0 0 5px #55ddbc20;
+}
+.hero-visual {position:relative;min-width:0}
+.hero-photo-wrap {
+  height:470px;position:relative;
+  border-radius:25px;overflow:hidden;
+  border:1px solid #ffffff25;
+  box-shadow:0 30px 80px #00000055;
+}
+.hero-photo-wrap:after {
+  content:"";position:absolute;inset:40% 0 0;
+  background:linear-gradient(transparent,#071e2bd9);
+}
+.hero-photo {
+  width:100%;height:100%;object-fit:cover;
+  object-position:center;
+}
+.hero-image-caption {
+  position:absolute;z-index:2;bottom:26px;left:27px;right:27px;
+}
+.hero-image-caption span {
+  color:var(--mint);font-size:10px;
+  letter-spacing:2px;font-weight:800;
+}
+.hero-image-caption h3 {
+  font-size:23px;margin:8px 0 0;color:white;
+}
+.floating-card {
+  position:absolute;z-index:3;
+  background:white;color:var(--navy);
+  border-radius:15px;padding:15px 17px;
+  box-shadow:0 18px 45px #00000030;
+}
+.float-one {top:42px;left:-38px}
+.float-two {bottom:45px;right:-25px}
+.float-label {
+  font-size:10px;color:var(--muted);
+  font-weight:700;letter-spacing:.7px;
+}
+.float-value {font-size:14px;font-weight:800;margin-top:5px}
+.float-icon {
+  display:inline-grid;place-items:center;
+  width:29px;height:29px;border-radius:9px;
+  background:#e2f7f1;color:#087d71;
+  margin-right:7px;
+}
+.trust-strip {
+  background:white;border-bottom:1px solid var(--line);
+}
+.trust-inner {
+  display:grid;grid-template-columns:repeat(3,1fr);
+  padding:24px 0;gap:15px;
+}
+.trust-item {
+  display:flex;justify-content:center;align-items:center;
+  gap:12px;color:#60747d;font-size:12px;font-weight:700;
+}
+.trust-item strong {color:var(--navy)}
+.trust-icon {font-size:21px}
+.section {padding:92px 0}
+.section-heading {text-align:center;max-width:650px;margin:0 auto 43px}
+.kicker {
+  color:#139d90;font-size:10px;letter-spacing:2px;
+  font-weight:800;text-transform:uppercase;
+}
+.section-heading h2 {
+  color:var(--navy);font-family:'Manrope',sans-serif;
+  font-size:clamp(30px,4vw,43px);
+  letter-spacing:-1.5px;line-height:1.2;
+  margin:13px 0;
+}
+.section-heading p {
+  color:var(--muted);font-size:14px;line-height:1.8;margin:0;
+}
+.service-grid {
+  display:grid;grid-template-columns:repeat(5,1fr);gap:15px;
+}
+.service-card {
+  background:white;border:1px solid var(--line);
+  border-radius:17px;padding:23px 17px 21px;
+  transition:.3s;position:relative;overflow:hidden;
+}
+.service-card:before {
+  content:"";position:absolute;bottom:0;left:0;
+  height:3px;width:0;background:var(--teal);transition:.3s;
+}
+.service-card:hover {
+  transform:translateY(-7px);
+  box-shadow:var(--shadow);border-color:#bce9df;
+}
+.service-card:hover:before {width:100%}
+.service-icon {
+  width:52px;height:52px;border-radius:15px;
+  background:#e8f7f3;display:grid;place-items:center;
+  font-size:25px;margin-bottom:22px;
+}
+.service-card h3 {font-size:14px;color:var(--navy);margin:0 0 9px}
+.service-card p {font-size:11px;color:var(--muted);line-height:1.7;margin:0}
+.service-arrow {color:var(--teal);font-size:19px;margin-top:17px}
+.featured {background:#edf5f3}
+.provider-grid {
+  display:grid;grid-template-columns:repeat(3,1fr);gap:21px;
+}
+.provider-card {
+  background:white;border:1px solid #e1ece9;
+  border-radius:18px;overflow:hidden;
+  transition:.25s;
+}
+.provider-card:hover {transform:translateY(-5px);box-shadow:var(--shadow)}
+.provider-image {height:205px;position:relative;overflow:hidden}
+.provider-image img {
+  width:100%;height:100%;object-fit:cover;transition:.5s;
+}
+.provider-card:hover .provider-image img {transform:scale(1.05)}
+.demo-tag {
+  position:absolute;top:14px;left:14px;
+  background:#fff;color:#52636b;
+  border-radius:6px;padding:7px 9px;
+  font-size:9px;letter-spacing:1px;font-weight:800;
+}
+.provider-body {padding:20px}
+.provider-type {
+  color:#159b91;font-size:10px;
+  font-weight:800;letter-spacing:1px;text-transform:uppercase;
+}
+.provider-body h3 {font-size:17px;color:var(--navy);margin:9px 0}
+.provider-body p {font-size:12px;color:var(--muted);line-height:1.7;margin:0}
+.provider-bottom {
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid var(--line);margin-top:18px;padding-top:15px;
+}
+.provider-price {font-size:14px;font-weight:800;color:var(--navy)}
+.provider-price small {display:block;font-size:9px;color:var(--muted);font-weight:500}
+.demo-disclaimer {
+  text-align:center;font-size:11px;color:#788a8e;
+  margin:25px 0 0;
+}
+.how-grid {
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:65px;
+}
+.how-photo {
+  height:440px;border-radius:22px;overflow:hidden;
+  position:relative;
+}
+.how-photo img {width:100%;height:100%;object-fit:cover}
+.how-copy .section-heading {text-align:left;margin:0 0 30px}
+.steps {display:grid;gap:23px}
+.step {display:flex;gap:16px;align-items:flex-start}
+.step-number {
+  flex:0 0 39px;height:39px;border-radius:12px;
+  display:grid;place-items:center;
+  background:#e3f5f0;color:#0b877b;font-weight:800;
+}
+.step h3 {margin:1px 0 6px;font-size:15px;color:var(--navy)}
+.step p {margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+.promise {
+  background:var(--navy);color:white;
+  position:relative;overflow:hidden;padding:78px 0;
+}
+.promise:after {
+  content:"";position:absolute;width:450px;height:450px;
+  border-radius:50%;border:1px solid #ffffff15;
+  right:-120px;top:-270px;
+  box-shadow:0 0 0 45px #ffffff05,0 0 0 90px #ffffff04;
+}
+.promise-inner {
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1fr auto;
+  align-items:center;gap:30px;
+}
+.promise h2 {
+  font-family:'Manrope',sans-serif;
+  font-size:clamp(29px,4vw,42px);
+  letter-spacing:-1px;margin:0 0 13px;
+}
+.promise p {color:#b5cbd0;font-size:13px;line-height:1.8;max-width:590px;margin:0}
+.promise .button {white-space:nowrap}
+.about-grid {
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:65px;
+}
+.about-image {
+  height:390px;border-radius:22px;overflow:hidden;
+}
+.about-image img {width:100%;height:100%;object-fit:cover}
+.about-copy h2 {
+  font-family:'Manrope',sans-serif;
+  color:var(--navy);font-size:37px;
+  letter-spacing:-1.3px;line-height:1.2;margin:13px 0;
+}
+.about-copy p {font-size:13px;color:var(--muted);line-height:1.9}
+.about-points {display:grid;gap:12px;margin-top:24px}
+.about-point {display:flex;gap:11px;align-items:center;font-size:12px;font-weight:700;color:var(--navy)}
+.check {
+  width:22px;height:22px;display:grid;place-items:center;
+  background:#e3f7f0;color:#0d9888;border-radius:50%;
+}
+.final-cta {
+  background:#e9f5f1;padding:75px 0;text-align:center;
+}
+.final-cta h2 {
+  color:var(--navy);font-family:'Manrope',sans-serif;
+  font-size:clamp(30px,4vw,43px);letter-spacing:-1.5px;margin:0 0 13px;
+}
+.final-cta p {color:var(--muted);font-size:13px;line-height:1.8;margin:0 auto 23px;max-width:540px}
+.footer {background:#061823;color:#b5c7cb;padding:55px 0 22px}
+.footer-grid {
+  display:grid;grid-template-columns:1.5fr 1fr 1fr;
+  gap:40px;padding-bottom:35px;
+}
+.footer .brand-name {color:white}
+.footer-description {font-size:12px;line-height:1.9;max-width:300px;color:#91aab0}
+.footer h4 {color:white;font-size:12px;margin:5px 0 17px}
+.footer-links {display:grid;gap:12px;font-size:11px}
+.footer-links a:hover {color:var(--mint)}
+.copyright {
+  border-top:1px solid #ffffff18;
+  padding-top:20px;text-align:center;
+  font-size:10px;color:#789198;
+}
+[dir="rtl"] .hero h1,
+[dir="rtl"] .section-heading h2,
+[dir="rtl"] .promise h2,
+[dir="rtl"] .about-copy h2 {letter-spacing:0}
+[dir="rtl"] .how-copy .section-heading {text-align:right}
+[dir="rtl"] .demo-tag {left:auto;right:14px}
+[dir="rtl"] .hero-image-caption {left:27px;right:27px}
+[dir="rtl"] .float-one {left:auto;right:-38px}
+[dir="rtl"] .float-two {right:auto;left:-25px}
+[dir="rtl"] .eyebrow {letter-spacing:0}
+[dir="rtl"] .kicker {letter-spacing:0}
+[dir="rtl"] .announcement {letter-spacing:0}
+[dir="rtl"] .about-point {flex-direction:row}
+@media(max-width:950px) {
+  .nav-links {gap:15px}
+  .hero-grid {gap:35px}
+  .hero h1 {font-size:52px}
+  .service-grid {grid-template-columns:repeat(3,1fr)}
+  .float-one {left:-10px}
+  .float-two {right:-10px}
+  [dir="rtl"] .float-one {left:auto;right:-10px}
+  [dir="rtl"] .float-two {right:auto;left:-10px}
+}
+@media(max-width:720px) {
+  .container {width:min(100% - 34px,560px)}
+  .nav-inner {height:69px}
+  .menu-btn {display:block}
+  .nav-links {
+    display:none;position:absolute;top:69px;left:0;right:0;
+    background:white;padding:20px 24px;
+    border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;gap:20px;
   }
-  .logo { font-size:22px; }
-  .hero { padding:45px 18px; }
-  .hero-image { height:240px; }
-  section { padding:48px 18px; }
-  .provider-grid { grid-template-columns:1fr; }
-  .section-heading h2 { font-size:27px; }
+  .nav-links.open {display:flex}
+  .nav-actions .nav-cta {display:none}
+  .hero {padding:58px 0 52px}
+  .hero-grid {grid-template-columns:1fr;gap:44px}
+  .hero h1 {font-size:49px;letter-spacing:-2px}
+  .hero-copy>p {font-size:14px}
+  .hero-photo-wrap {height:350px}
+  .float-one {top:20px;left:-5px}
+  .float-two {bottom:22px;right:-5px}
+  [dir="rtl"] .float-one {left:auto;right:-5px}
+  [dir="rtl"] .float-two {right:auto;left:-5px}
+  .trust-inner {grid-template-columns:1fr;gap:17px}
+  .trust-item {justify-content:flex-start}
+  .section {padding:65px 0}
+  .service-grid {grid-template-columns:repeat(2,1fr);gap:12px}
+  .service-card {padding:18px 13px}
+  .service-icon {margin-bottom:15px}
+  .provider-grid {grid-template-columns:1fr}
+  .provider-image {height:220px}
+  .how-grid,.about-grid {grid-template-columns:1fr;gap:35px}
+  .how-photo {height:300px}
+  .how-copy .section-heading {text-align:left}
+  [dir="rtl"] .how-copy .section-heading {text-align:right}
+  .promise {padding:60px 0}
+  .promise-inner {grid-template-columns:1fr}
+  .about-image {height:290px}
+  .footer-grid {grid-template-columns:1fr 1fr;gap:30px}
+  .footer-grid>div:first-child {grid-column:1/-1}
+}
+@media(max-width:390px) {
+  .brand-name {font-size:20px}
+  .hero h1 {font-size:42px}
+  .hero-photo-wrap {height:290px}
+  .service-card h3 {font-size:12px}
+  .footer-grid {grid-template-columns:1fr}
+  .footer-grid>div:first-child {grid-column:auto}
 }
 </style>
 </head>
-<body>
 
-<header>
-  <nav class="nav">
-    <a class="logo" href="#">Care<span>Match</span></a>
-    <div class="links">
+<body>
+<div class="announcement" data-en="A NEW WAY TO DISCOVER HEALTHCARE · CAREMATCH"
+data-ar="طريقة جديدة لاكتشاف الخدمات الصحية · كيرماتش">
+A NEW WAY TO DISCOVER HEALTHCARE · CAREMATCH
+</div>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <a class="brand" href="#">
+      <span class="brand-icon">+</span>
+      <span class="brand-name">Care<span>Match</span></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
       <a href="#services" data-en="Services" data-ar="الخدمات">Services</a>
       <a href="#providers" data-en="Providers" data-ar="مقدّمو الخدمات">Providers</a>
-      <a href="#about" data-en="About" data-ar="من نحن">About</a>
+      <a href="#how" data-en="How It Works" data-ar="كيف تعمل المنصة">How It Works</a>
+      <a href="#about" data-en="About Us" data-ar="من نحن">About Us</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="lang-btn" id="languageButton">العربية</button>
+      <a href="#services" class="nav-cta" data-en="Explore Care ↗" data-ar="اكتشف الخدمات ←">Explore Care ↗</a>
+      <button class="menu-btn" id="menuButton" aria-label="Open menu">☰</button>
     </div>
-    <button class="lang" id="languageButton">العربية</button>
-  </nav>
+  </div>
 </header>
 
 <main>
-<div class="hero">
-  <div class="hero-inner">
-    <div>
-      <div class="eyebrow"
-        data-en="YOUR HEALTHCARE, CONNECTED"
-        data-ar="رعايتك الصحية، بمكان واحد">
-        YOUR HEALTHCARE, CONNECTED
-      </div>
-      <h1 data-en="Healthcare Services, Made Easier."
-          data-ar="خدمات الرعاية الصحية، أصبحت أسهل.">
-        Healthcare Services, Made Easier.
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow" data-en="HEALTHCARE, REIMAGINED" data-ar="الرعاية الصحية، برؤية جديدة">HEALTHCARE, REIMAGINED</div>
+
+      <h1 data-en="Better Care.<br><span>Closer to You.</span>" data-ar="رعاية أفضل.<br><span>أقرب إليك.</span>">
+        Better Care.<br><span>Closer to You.</span>
       </h1>
-      <p data-en="Find healthcare professionals and services in one place. Compare options and choose what works best for you."
-         data-ar="اعثر على المتخصصين والخدمات الصحية في مكان واحد. قارن بين الخيارات واختر ما يناسبك.">
-        Find healthcare professionals and services in one place.
-        Compare options and choose what works best for you.
+
+      <p data-en="The right healthcare support starts with the right connection. Discover services, explore professionals and compare options — all in one place."
+         data-ar="الرعاية الصحية المناسبة تبدأ بالتواصل الصحيح. اكتشف الخدمات، وتعرّف على المتخصصين، وقارن الخيارات — كل ذلك في مكان واحد.">
+        The right healthcare support starts with the right connection. Discover services, explore professionals and compare options — all in one place.
       </p>
-      <a class="primary" href="#services"
-         data-en="Explore Services →"
-         data-ar="اكتشف الخدمات ←">Explore Services →</a>
-    </div>
-    <img class="hero-image"
-      src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1100&q=85"
-      alt="Healthcare professional">
-  </div>
-</div>
 
-<section id="services">
-  <div class="section-heading">
-    <h2 data-en="Explore Our Services"
-        data-ar="اكتشف خدماتنا">Explore Our Services</h2>
-    <p data-en="Healthcare support for different needs, all in one place."
-       data-ar="خدمات صحية متنوعة لتلبية احتياجاتك، كلها في مكان واحد.">
-       Healthcare support for different needs, all in one place.
-    </p>
-  </div>
-  <div class="services">
-    <div class="service">
-      <div class="symbol">🩺</div>
-      <h3 data-en="Nursing & Home Care" data-ar="التمريض والرعاية المنزلية">Nursing & Home Care</h3>
+      <div class="hero-buttons">
+        <a class="button" href="#services" data-en="Discover Our Services ↗" data-ar="اكتشف خدماتنا ←">Discover Our Services ↗</a>
+        <a class="button-outline" href="#how" data-en="See How It Works" data-ar="اكتشف كيف تعمل">See How It Works</a>
+      </div>
+
+      <div class="hero-note">
+        <span class="status-dot"></span>
+        <span data-en="One destination for multiple healthcare needs"
+              data-ar="وجهة واحدة لاحتياجات صحية متعددة">
+          One destination for multiple healthcare needs
+        </span>
+      </div>
     </div>
-    <div class="service">
-      <div class="symbol">👨‍⚕️</div>
-      <h3 data-en="Find a Doctor" data-ar="ابحث عن طبيب">Find a Doctor</h3>
-    </div>
-    <div class="service">
-      <div class="symbol">🦿</div>
-      <h3 data-en="Physical Therapy" data-ar="العلاج الفيزيائي">Physical Therapy</h3>
-    </div>
-    <div class="service">
-      <div class="symbol">💊</div>
-      <h3 data-en="Medical Supplies" data-ar="المستلزمات الطبية">Medical Supplies</h3>
-    </div>
-    <div class="service">
-      <div class="symbol">🚚</div>
-      <h3 data-en="Delivery" data-ar="التوصيل">Delivery</h3>
+
+    <div class="hero-visual">
+      <div class="hero-photo-wrap">
+        <img class="hero-photo"
+          src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1200&q=90"
+          alt="Healthcare professional">
+        <div class="hero-image-caption">
+          <span data-en="CARE THAT CONNECTS" data-ar="رعاية تجمع بين الناس">CARE THAT CONNECTS</span>
+          <h3 data-en="Your health. Your choice." data-ar="صحتك. اختيارك.">Your health. Your choice.</h3>
+        </div>
+      </div>
+
+      <div class="floating-card float-one">
+        <div class="float-label" data-en="YOUR CARE JOURNEY" data-ar="رحلتك الصحية">YOUR CARE JOURNEY</div>
+        <div class="float-value"><span class="float-icon">✚</span><span data-en="Made simpler" data-ar="أصبحت أسهل">Made simpler</span></div>
+      </div>
+
+      <div class="floating-card float-two">
+        <div class="float-label" data-en="ONE PLACE" data-ar="مكان واحد">ONE PLACE</div>
+        <div class="float-value" data-en="More ways to find care" data-ar="طرق أكثر لإيجاد الرعاية">More ways to find care</div>
+      </div>
     </div>
   </div>
 </section>
 
-<div class="providers" id="providers">
-  <div class="providers-inner">
-    <section>
-      <div class="section-heading">
-        <h2 data-en="Explore Providers"
-            data-ar="اكتشف مقدّمي الخدمات">Explore Providers</h2>
-        <p data-en="Discover the kind of healthcare support available through CareMatch."
-           data-ar="اكتشف أنواع خدمات الرعاية الصحية المتاحة عبر CareMatch.">
-          Discover the kind of healthcare support available through CareMatch.
-        </p>
-      </div>
-      <div class="provider-grid">
-        <article class="provider">
-          <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80" alt="Nursing care">
-          <div class="provider-content">
-            <span class="example" data-en="DEMO LISTING" data-ar="عرض تجريبي">DEMO LISTING</span>
-            <h3 data-en="Home Nursing Service" data-ar="خدمة التمريض المنزلي">Home Nursing Service</h3>
-            <p data-en="Example provider profile. Services and availability would appear here."
-               data-ar="ملف تجريبي لمقدّم الخدمة. ستظهر هنا الخدمات ومواعيد التوفر.">
-              Example provider profile. Services and availability would appear here.
-            </p>
-            <div class="price" data-en="$40 / example" data-ar="٤٠ دولاراً / مثال">$40 / example</div>
-          </div>
-        </article>
-
-        <article class="provider">
-          <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=80" alt="Doctor">
-          <div class="provider-content">
-            <span class="example" data-en="DEMO LISTING" data-ar="عرض تجريبي">DEMO LISTING</span>
-            <h3 data-en="Doctor Consultation" data-ar="استشارة طبية">Doctor Consultation</h3>
-            <p data-en="Example doctor profile. Details and appointment availability would appear here."
-               data-ar="ملف تجريبي لطبيب. ستظهر هنا التفاصيل ومواعيد الاستشارات.">
-              Example doctor profile. Details and appointment availability would appear here.
-            </p>
-            <div class="price" data-en="$30 / example" data-ar="٣٠ دولاراً / مثال">$30 / example</div>
-          </div>
-        </article>
-
-        <article class="provider">
-          <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80" alt="Physical therapy">
-          <div class="provider-content">
-            <span class="example" data-en="DEMO LISTING" data-ar="عرض تجريبي">DEMO LISTING</span>
-            <h3 data-en="Physical Therapy" data-ar="العلاج الفيزيائي">Physical Therapy</h3>
-            <p data-en="Example therapy service. Provider details would appear here."
-               data-ar="مثال على خدمة علاج فيزيائي. ستظهر هنا تفاصيل مقدّم الخدمة.">
-              Example therapy service. Provider details would appear here.
-            </p>
-            <div class="price" data-en="Example price" data-ar="سعر تجريبي">Example price</div>
-          </div>
-        </article>
-      </div>
-    </section>
+<div class="trust-strip">
+  <div class="container trust-inner">
+    <div class="trust-item"><span class="trust-icon">✚</span><span data-en="Healthcare services in one place" data-ar="خدمات صحية في مكان واحد">Healthcare services in one place</span></div>
+    <div class="trust-item"><span class="trust-icon">⌕</span><span data-en="Explore and compare your options" data-ar="اكتشف خياراتك وقارن بينها">Explore and compare your options</span></div>
+    <div class="trust-item"><span class="trust-icon">♡</span><span data-en="Designed around your needs" data-ar="مصممة لتلبية احتياجاتك">Designed around your needs</span></div>
   </div>
 </div>
 
-<section class="about" id="about">
-  <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=85" alt="Healthcare team">
-  <div>
-    <div class="eyebrow" data-en="ABOUT CAREMATCH" data-ar="عن كيرماتش">ABOUT CAREMATCH</div>
-    <h2 data-en="One Place. Better Care."
-        data-ar="مكان واحد. رعاية أفضل.">One Place. Better Care.</h2>
-    <p data-en="CareMatch aims to make finding and comparing healthcare services simpler and more convenient. Our goal is to connect people with healthcare professionals and services that meet their needs."
-       data-ar="تهدف CareMatch إلى تسهيل العثور على الخدمات الصحية ومقارنتها. هدفنا هو ربط الأشخاص بالمتخصصين والخدمات الصحية التي تلبي احتياجاتهم.">
-      CareMatch aims to make finding and comparing healthcare services simpler and more convenient.
-    </p>
-  </div>
-</section>
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-heading">
+      <div class="kicker" data-en="EXPLORE CARE" data-ar="اكتشف الرعاية">EXPLORE CARE</div>
+      <h2 data-en="Everything You Need.<br>All in One Place." data-ar="كل ما تحتاج إليه.<br>كلّه في مكان واحد.">Everything You Need.<br>All in One Place.</h2>
+      <p data-en="From professional care at home to finding the right healthcare support, explore services designed around real needs."
+         data-ar="من الرعاية المنزلية المتخصصة إلى العثور على الدعم الصحي المناسب، اكتشف خدمات تلبي احتياجاتك.">
+        From professional care at home to finding the right healthcare support, explore services designed around real needs.
+      </p>
+    </div>
 
-<div class="cta">
-  <h2 data-en="Healthcare, All in One Place"
-      data-ar="الرعاية الصحية، كلها في مكان واحد">
-      Healthcare, All in One Place
-  </h2>
-  <p data-en="CareMatch — making healthcare services easier to find."
-     data-ar="CareMatch — نجعل العثور على الخدمات الصحية أسهل.">
-     CareMatch — making healthcare services easier to find.
-  </p>
-</div>
-</main>
-
-<footer>
-  <strong>CareMatch</strong>
-  <p data-en="Healthcare Services Marketplace"
-     data-ar="منصة الخدمات الصحية">Healthcare Services Marketplace</p>
-  <p>© 2026 CareMatch. <span data-en="All rights reserved." data-ar="جميع الحقوق محفوظة.">All rights reserved.</span></p>
-</footer>
-
-<script>
-const languageButton = document.getElementById("languageButton");
-let currentLanguage = "en";
-
-function setLanguage(language) {
-  currentLanguage = language;
-  document.documentElement.lang = language;
-  document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
-
-  document.querySelectorAll("[data-en][data-ar]").forEach(element => {
-    element.textContent = element.dataset[language];
-  });
-
-  languageButton.textContent = language === "en" ? "العربية" : "English";
-}
-
-languageButton.addEventListener("click", () => {
-  setLanguage(currentLanguage === "en" ? "ar" : "en");
-});
-</script>
-</body>
-</html>
+    <div class="service-grid">
+      <a class="service-card" href="#providers">
+        <div class="service-icon">🩺</div>
+        <h3 data-en="Nursing & Home Care" data-ar="التمريض والرعاية المنزلية">Nursing & Home Care</h3>
+        <p data-en
