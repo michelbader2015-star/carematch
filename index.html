@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareMatch | Healthcare Made Easier</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #18334b;
+  background: #f7fafc;
+}
+
+header {
+  background: white;
+  padding: 16px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: 0 2px 12px #0000000a;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  color: #087e8b;
+}
+
+nav {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 17px;
+  background: #087e8b;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.lang {
+  background: #e7f3f4;
+  color: #087e8b;
+}
+
+.hero {
+  padding: 75px 7%;
+  background: linear-gradient(120deg, #e4f5f4, #f2f8ff);
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 6vw, 52px);
+  max-width: 750px;
+  margin: 0 auto 18px;
+  line-height: 1.15;
+}
+
+.hero p {
+  font-size: 18px;
+  color: #587080;
+  max-width: 620px;
+  margin: 0 auto 25px;
+  line-height: 1.7;
+}
+
+section {
+  padding: 55px 7%;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 30px;
+  margin: 0 0 12px;
+}
+
+.sub {
+  text-align: center;
+  color: #718391;
+  margin: 0 0 30px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e7edf1;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 5px 20px #18334b08;
+}
+
+.emoji {
+  font-size: 34px;
+}
+
+.card h3 {
+  margin: 12px 0 8px;
+}
+
+.card p {
+  color: #718391;
+  line-height: 1.5;
+}
+
+.providers {
+  background: #eef6f8;
+}
+
+.tag {
+  display: inline-block;
+  background: #e5f4ef;
+  color: #16734f;
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.price {
+  font-weight: bold;
+  color: #087e8b;
+  font-size: 18px;
+}
+
+.center {
+  text-align: center;
+  margin-top: 28px;
+}
+
+footer {
+  background: #18334b;
+  color: white;
+  padding: 30px 7%;
+  text-align: center;
+}
+
+footer p {
+  color: #c5d5df;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">CareMatch</div>
+
+  <nav>
+    <a href="#services" data-en="Services" data-ar="الخدمات">Services</a>
+    <a href="#providers" data-en="Providers" data-ar="Providers">Providers</a>
+    <a href="#about" data-en="About" data-ar="About">About</a>
+    <button class="lang" onclick="toggleLanguage()">العربية</button>
+  </nav>
+</header>
+
+<main>
+
+<div class="hero">
+  <h1 data-en="Healthcare Services, Made Easier."
+      data-ar="خدمات الرعاية الصحية أصبحت أسهل.">
+    Healthcare Services, Made Easier.
+  </h1>
+
+  <p data-en="Find healthcare professionals and services in one place. Compare options and choose what works for you."
+     data-ar="اعثر على مقدمي خدمات الرعاية الصحية في مكان واحد. قارن الخيارات واختر ما يناسبك.">
+    Find healthcare professionals and services in one place. Compare options and choose what works for you.
+  </p>
+
+  <button onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})"
+          data-en="Explore Services"
+          data-ar="اكتشف الخدمات">
+    Explore Services
+  </button>
+</div>
+
+<section id="services">
+
+  <h2 class="section-title"
+      data-en="Our Services"
+      data-ar="خدماتنا">Our Services</h2>
+
+  <p class="sub"
+     data-en="Healthcare support for different needs."
+     data-ar="خدمات رعاية صحية لاحتياجات مختلفة.">
+    Healthcare support for different needs.
+  </p>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="emoji">🩺</div>
+      <h3 data-en="Nursing & Home Care" data-ar="التمريض والرعاية المنزلية">Nursing & Home Care</h3>
+      <p data-en="Find nursing and home-care providers." data-ar="اعثر على ممرضين ومقدمي رعاية منزلية.">Find nursing and home-care providers.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">👨‍⚕️</div>
+      <h3 data-en="Find a Doctor" data-ar="ابحث عن طبيب">Find a Doctor</h3>
+      <p data-en="Explore medical professionals and services." data-ar="تعرّف على الأطباء والخدمات الطبية.">Explore medical professionals and services.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🏃</div>
+      <h3 data-en="Physical Therapy" data-ar="العلاج الفيزيائي">Physical Therapy</h3>
+      <p data-en="Discover physical therapy services." data-ar="اكتشف خدمات العلاج الفيزيائي.">Discover physical therapy services.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">💊</div>
+      <h3 data-en="Medical Supplies" data-ar="المستلزمات الطبية">Medical Supplies</h3>
+      <p data-en="Explore medical products for sale or rent." data-ar="اكتشف المستلزمات الطبية للبيع أو الإيجار.">Explore medical products for sale or rent.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🚚</div>
+      <h3 data-en="Delivery" data-ar="التوصيل">Delivery</h3>
+      <p data-en="Find delivery services for healthcare needs." data-ar="اعثر على خدمات توصيل للاحتياجات الصحية.">Find delivery services for healthcare needs.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="providers" id="providers">
+
+  <h2 class="section-title"
+      data-en="Explore Providers"
+      data-ar="اكتشف مقدمي الخدمات">Explore Providers</h2>
+
+  <p class="sub"
+     data-en="Example listings — demonstration only."
+     data-ar="عروض تجريبية للتوضيح فقط.">
+    Example listings — demonstration only.
+  </p>
+
+  <div class="grid">
+
+    <div class="card">
+      <span class="tag">Nursing</span>
+      <h3>Home Nursing Service</h3>
+      <p>Example provider profile. Services and availability would appear here.</p>
+      <div class="price">$40 <small>/ example</small></div>
+    </div>
+
+    <div class="card">
+      <span class="tag">Doctor</span>
+      <h3>Medical Consultation</h3>
+      <p>Example doctor profile. Details would appear here.</p>
+      <div class="price">$30 <small>/ example</small></div>
+    </div>
+
+  </div>
+
+  <p class="center">
+    These are sample listings, not real providers.
+  </p>
+
+</section>
+
+<section id="about">
+  <h2 class="section-title">One Place. Better Care.</h2>
+  <p class="sub">
+    CareMatch aims to make finding and comparing healthcare services simpler and more convenient.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  <div class="logo" style="color:white">CareMatch</div>
+  <p>Healthcare Services Marketplace</p>
+  <small>© 2026 CareMatch</small>
+</footer>
+
+<script>
+let arabic = false;
+
+function toggleLanguage() {
+  arabic = !arabic;
+
+  document.documentElement.lang = arabic ? "ar" : "en";
+  document.documentElement.dir = arabic ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-en]").forEach(element => {
+    element.textContent = arabic
+      ? element.dataset.ar
+      : element.dataset.en;
+  });
+
+  document.querySelector(".lang").textContent =
+    arabic ? "English" : "العربية";
+}
+</script>
+
+</body>
+</html>
