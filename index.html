@@ -585,6 +585,132 @@ body[dir="rtl"] .emergency {right:auto;left:20px}
   }
 })();
 </script>
+<!-- CARE MATCH AUTH SECTION -->
+<section id="auth-section" class="section section-soft">
+  <div class="container">
+    <h2 data-en="Join Care Match" data-ar="انضم إلى كير ماتش">Join Care Match</h2>
+    <p data-en="Choose how you want to use Care Match."
+       data-ar="اختر كيف تريد استخدام كير ماتش.">
+       Choose how you want to use Care Match.
+    </p>
+
+    <div class="auth-buttons">
+      <button type="button" onclick="selectAccount('patient')">
+        I Need Care
+      </button>
+      <button type="button" onclick="selectAccount('provider')">
+        I Want to Work and Give Care
+      </button>
+    </div>
+
+    <div id="auth-form" style="display:none; max-width:450px; margin:25px auto;">
+      <input id="auth-name" type="text" placeholder="Full Name">
+      <input id="auth-phone" type="tel" placeholder="Phone Number">
+      <input id="auth-email" type="email" placeholder="Email">
+      <input id="auth-password" type="password" placeholder="Password">
+
+      <button type="button" onclick="signUpCareMatch()">Create Account</button>
+      <button type="button" onclick="loginCareMatch()">Login</button>
+      <p id="auth-message"></p>
+    </div>
+  </div>
+</section>
+  
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const CAREMATCH_URL = "https://zbefforavtrnjdvubyrp.supabase.co";
+const CAREMATCH_KEY = "sb_publishable_ztfkXBQY5RqG0CVCdhx_4Q_5vReMW9v";
+
+const careMatchClient = window.supabase.createClient(
+  CAREMATCH_URL,
+  CAREMATCH_KEY
+);
+
+let careMatchRole = "";
+
+function selectAccount(role) {
+  careMatchRole = role;
+
+  document.getElementById("auth-form").style.display = "block";
+
+  document.getElementById("auth-message").textContent =
+    role === "patient"
+      ? "Patient account selected."
+      : "Care provider account selected.";
+}
+
+async function signUpCareMatch() {
+  const name = document.getElementById("auth-name").value.trim();
+  const phone = document.getElementById("auth-phone").value.trim();
+  const email = document.getElementById("auth-email").value.trim();
+  const password = document.getElementById("auth-password").value;
+  const message = document.getElementById("auth-message");
+
+  if (!careMatchRole) {
+    message.textContent = "Choose Patient or Care Provider first.";
+    return;
+  }
+
+  if (!name || !phone || !email || !password) {
+    message.textContent = "Please fill in all fields.";
+    return;
+  }
+
+  if (password.length < 6) {
+    message.textContent = "Password must be at least 6 characters.";
+    return;
+  }
+
+  message.textContent = "Creating account...";
+
+  const { data, error } = await careMatchClient.auth.signUp({
+    email: email,
+    password: password,
+    options: {
+      data: {
+        full_name: name,
+        role: careMatchRole,
+        phone: phone
+      }
+    }
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  message.textContent = data.session
+    ? "Account created successfully!"
+    : "Account created! Check your email to confirm.";
+}
+
+async function loginCareMatch() {
+  const email = document.getElementById("auth-email").value.trim();
+  const password = document.getElementById("auth-password").value;
+  const message = document.getElementById("auth-message");
+
+  if (!email || !password) {
+    message.textContent = "Enter your email and password.";
+    return;
+  }
+
+  message.textContent = "Logging in...";
+
+  const { data, error } = await careMatchClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  message.textContent = "Login successful! Welcome to Care Match.";
+}
+</script>
 
 </body>
 </html>
