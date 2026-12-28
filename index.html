@@ -6,55 +6,90 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071b2c">
 <title>Care Match | Healthcare Made Easier</title>
-<meta name="description" content="Discover healthcare services, compare options and find the care you need with Care Match.">
+<meta name="description" content="Find healthcare professionals, care services and medical products with Care Match.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--navy:#071b2c;--navy2:#102e43;--teal:#13b8a6;--teal2:#0d9488;--cream:#f5f8f8;--white:#fff;--muted:#64748b;--gold:#e9b95b;--radius:22px}
+:root{
+ --navy:#071b2c;
+ --navy2:#102e43;
+ --teal:#13b8a6;
+ --teal-dark:#087f78;
+ --cream:#f4f8f8;
+ --muted:#64748b;
+ --gold:#e9b95b;
+ --white:#fff;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--navy);font-family:Manrope,Arial,sans-serif;line-height:1.6}
+body{margin:0;color:var(--navy);font-family:Manrope,Arial,sans-serif;line-height:1.6}
 body.ar{font-family:Cairo,Arial,sans-serif;direction:rtl}
 a{text-decoration:none;color:inherit}
-button,input,textarea{font:inherit}
+button,input{font:inherit}
 button{cursor:pointer}
 .container{width:min(1120px,92%);margin:auto}
-header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20}
-.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.logo{font-size:23px;font-weight:800;letter-spacing:-1px}
+
+header{background:var(--navy);color:white;position:sticky;top:0;z-index:20}
+.nav{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:24px;font-weight:800;letter-spacing:-1px}
 .logo span{color:var(--teal)}
-.navlinks{display:flex;align-items:center;gap:22px;font-size:13px;color:#d7e5eb}
+.navlinks{display:flex;gap:22px;font-size:13px;color:#d7e5eb}
 .navlinks a:hover{color:var(--teal)}
-.nav-actions{display:flex;gap:9px;align-items:center}
+.nav-actions{display:flex;align-items:center;gap:9px}
 .btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
 .btn-primary{background:var(--teal);color:var(--navy)}
-.btn-primary:hover{background:#35d5c3;transform:translateY(-2px)}
-.btn-outline{background:transparent;border:1px solid #ffffff55;color:#fff}
-.btn-dark{background:var(--navy);color:#fff}
-.btn-light{background:#fff;color:var(--navy)}
-.lang-btn{background:#ffffff15;color:#fff;border:1px solid #ffffff35;border-radius:10px;padding:9px 12px;font-weight:800}
-.hero{background:linear-gradient(115deg,#071b2c 0%,#102e43 65%,#0c756f 140%);color:#fff;padding:76px 0 68px;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:42px}
-.eyebrow{color:var(--teal);font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:15px}
+.btn-primary:hover{background:#45d8c8;transform:translateY(-2px)}
+.btn-outline{background:transparent;border:1px solid #ffffff66;color:white}
+.btn-dark{background:var(--navy);color:white}
+.lang-btn{background:#ffffff15;color:white;border:1px solid #ffffff44;border-radius:10px;padding:9px 12px;font-weight:800}
+
+.hero{background:linear-gradient(115deg,#071b2c,#102e43 65%,#0c756f 140%);color:white;padding:75px 0}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px}
+.eyebrow{color:var(--teal);font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:13px}
 h1{font-size:clamp(38px,5vw,62px);line-height:1.12;letter-spacing:-2px;margin:0 0 20px}
 .hero p{color:#c6d6df;font-size:17px;max-width:560px}
-.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.hero-image{height:420px;border-radius:30px;overflow:hidden;position:relative}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero-image{height:410px;border-radius:28px;overflow:hidden;position:relative}
 .hero-image img{width:100%;height:100%;object-fit:cover}
-.image-label{position:absolute;bottom:20px;left:20px;right:20px;background:#071b2cdd;color:#fff;padding:15px 18px;border-radius:15px}
-.image-label strong{display:block;font-size:16px}
-.image-label span{font-size:12px;color:#b9d3d9}
-.role-section{padding:32px 0;background:#fff}
-.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.role-card{border:1px solid #dce9e9;border-radius:18px;padding:23px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;transition:.2s}
-.role-card:hover{border-color:var(--teal);transform:translateY(-3px);box-shadow:0 12px 30px #0b4b4510}
-.role-card h3{margin:0 0 4px;font-size:18px}
-.role-card p{margin:0;color:var(--muted);font-size:13px}
-.role-icon{font-size:30px}
-.auth-section{display:none;padding:35px 0;background:#eef6f5}
+.image-label{position:absolute;bottom:18px;left:18px;right:18px;background:#071b2cdd;color:white;padding:15px;border-radius:14px}
+
+.choice-section{padding:48px 0;background:#f1f8f8}
+.section-heading{text-align:center;max-width:700px;margin:0 auto 30px}
+.section-heading h2{font-size:clamp(27px,4vw,39px);line-height:1.2;margin:0 0 10px}
+.section-heading p{color:var(--muted);margin:0}
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.choice-card{
+ border:0;border-radius:24px;padding:30px 26px;min-height:155px;
+ display:flex;align-items:center;justify-content:space-between;gap:15px;
+ color:white;text-align:left;box-shadow:0 12px 28px #071b2c18;
+ transition:.22s;cursor:pointer
+}
+.choice-card:hover{transform:translateY(-5px);box-shadow:0 18px 35px #071b2c25}
+.choice-card h3{font-size:25px;margin:0 0 5px}
+.choice-card p{margin:0;color:#ffffffdc;font-size:14px}
+.choice-card .big-icon{font-size:48px}
+.need-card{background:linear-gradient(120deg,#087f91,#13b8a6)}
+.work-card{background:linear-gradient(120deg,#182c52,#6548a5)}
+
+.option-panel{display:none;margin-top:24px;background:white;border:1px solid #e0ebed;border-radius:22px;padding:25px;box-shadow:0 12px 30px #071b2c0d}
+.option-panel.show{display:block}
+.option-panel h3{margin:0 0 5px;font-size:22px}
+.option-panel>p{margin:0 0 20px;color:var(--muted);font-size:14px}
+.option-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.option-card{
+ border:1px solid #dce8eb;border-radius:15px;padding:17px 12px;
+ background:#fff;text-align:center;cursor:pointer;transition:.2s;color:var(--navy)
+}
+.option-card:hover{border-color:var(--teal);background:#effbf9;transform:translateY(-3px)}
+.option-card .option-icon{font-size:28px;display:block;margin-bottom:7px}
+.option-card strong{font-size:14px;display:block}
+.option-card small{font-size:11px;color:var(--muted)}
+
+.auth-section{display:none;padding:38px 0;background:#eef6f5}
 .auth-section.show{display:block}
-.auth-card{max-width:510px;margin:auto;background:#fff;border:1px solid #dce9e9;border-radius:22px;padding:26px;box-shadow:0 15px 45px #071b2c12}
+.auth-card{max-width:520px;margin:auto;background:white;border:1px solid #dce9e9;border-radius:22px;padding:26px;box-shadow:0 15px 45px #071b2c12}
 .auth-card h2{margin:0 0 5px}
 .auth-card>p{color:var(--muted);margin-top:0}
 .form-group{margin:14px 0}
@@ -63,77 +98,82 @@ h1{font-size:clamp(38px,5vw,62px);line-height:1.12;letter-spacing:-2px;margin:0 
 .form-group input:focus{border-color:var(--teal)}
 .auth-actions{display:flex;gap:10px;flex-wrap:wrap}
 .auth-actions .btn{flex:1}
-.auth-message{font-size:13px;margin-top:13px;color:var(--teal2);min-height:20px}
-.auth-switch{font-size:13px;color:var(--muted);margin-top:14px}
-.auth-switch a{color:var(--teal2);font-weight:800;cursor:pointer}
-.section{padding:78px 0}
+.auth-message{font-size:13px;margin-top:13px;color:var(--teal-dark);min-height:22px;overflow-wrap:anywhere}
+.notice{background:#fff8e8;border:1px solid #f1dfb4;color:#76551a;padding:12px 14px;border-radius:12px;font-size:12px;margin-top:15px}
+.hidden{display:none!important}
+
+.section{padding:76px 0}
 .section-soft{background:var(--cream)}
-.section-heading{text-align:center;max-width:680px;margin:0 auto 38px}
-.section-heading .eyebrow{margin-bottom:8px}
-.section-heading h2{font-size:clamp(28px,4vw,40px);line-height:1.2;margin:0 0 12px}
-.section-heading p{color:var(--muted);margin:0}
 .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.service-card{border:1px solid #e3ebed;border-radius:20px;overflow:hidden;background:#fff;transition:.2s}
+.service-card{border:1px solid #e3ebed;border-radius:20px;overflow:hidden;background:white;transition:.2s}
 .service-card:hover{transform:translateY(-5px);box-shadow:0 16px 35px #071b2c12}
 .service-card img{width:100%;height:190px;object-fit:cover;display:block}
 .service-content{padding:20px}
-.service-content h3{margin:0 0 8px;font-size:19px}
-.service-content p{margin:0 0 17px;color:var(--muted);font-size:13px;min-height:43px}
+.service-content h3{margin:0 0 8px;font-size:18px}
+.service-content p{margin:0 0 17px;color:var(--muted);font-size:13px;min-height:42px}
 .service-content .btn{width:100%;font-size:13px}
+
 .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.feature{background:#fff;border-radius:18px;padding:24px;border:1px solid #e5eeee}
-.feature-icon{width:48px;height:48px;border-radius:14px;background:#e1f7f3;display:grid;place-items:center;font-size:23px;margin-bottom:15px}
+.feature{background:white;border-radius:18px;padding:24px;border:1px solid #e5eeee}
+.feature-icon{width:48px;height:48px;border-radius:14px;background:#e1f7f3;display:grid;place-items:center;font-size:23px;margin-bottom:14px}
 .feature h3{margin:0 0 8px;font-size:17px}
 .feature p{margin:0;color:var(--muted);font-size:13px}
+
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .step{text-align:center;padding:20px}
 .step-number{width:48px;height:48px;background:var(--navy);color:var(--teal);border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:19px;margin:0 auto 15px}
 .step h3{margin:0 0 7px}
 .step p{margin:0;color:var(--muted);font-size:13px}
+
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center}
-.about-grid img{width:100%;height:360px;object-fit:cover;border-radius:24px}
+.about-grid img{width:100%;height:350px;object-fit:cover;border-radius:24px}
 .about-grid h2{font-size:36px;line-height:1.2;margin:0 0 15px}
 .about-grid p{color:var(--muted)}
-.cta{background:linear-gradient(110deg,#071b2c,#0d655f);color:#fff;padding:58px 0;text-align:center}
+
+.cta{background:linear-gradient(110deg,#071b2c,#0d655f);color:white;padding:58px 0;text-align:center}
 .cta h2{font-size:34px;margin:0 0 10px}
 .cta p{color:#c7d9df;margin:0 0 22px}
+
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
-.contact-card{background:#fff;border:1px solid #e2ebed;border-radius:18px;padding:25px}
+.contact-card{background:white;border:1px solid #e2ebed;border-radius:18px;padding:25px}
 .contact-card h3{margin-top:0}
 .contact-card p{color:var(--muted);font-size:14px}
+
 footer{background:#061523;color:#d7e5eb;padding:45px 0 22px}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
-footer h3{color:#fff;margin-top:0}
+footer h3{color:white;margin-top:0}
 footer p,footer a{color:#a9bbc5;font-size:13px}
 footer a:hover{color:var(--teal)}
 .footer-links{display:grid;gap:9px}
-.footer-bottom{border-top:1px solid #ffffff20;margin-top:30px;padding-top:18px;font-size:12px;color:#8fa4af;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.emergency{position:fixed;bottom:18px;right:18px;z-index:30;background:#d94848;color:#fff;border:0;border-radius:50px;padding:13px 18px;font-weight:800;box-shadow:0 8px 24px #0003}
+.footer-bottom{border-top:1px solid #ffffff20;margin-top:25px;padding-top:18px;font-size:12px;color:#8fa4af;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.emergency{position:fixed;bottom:18px;right:18px;z-index:30;background:#d94848;color:white;border:0;border-radius:50px;padding:13px 18px;font-weight:800;box-shadow:0 8px 24px #0003}
 body.ar .emergency{right:auto;left:18px}
-.notice{background:#fff8e8;border:1px solid #f1dfb4;color:#76551a;padding:12px 14px;border-radius:12px;font-size:12px;margin-top:15px}
-.hidden{display:none!important}
+
 @media(max-width:800px){
  .navlinks{display:none}
  .hero{padding:52px 0}
  .hero-grid,.about-grid{grid-template-columns:1fr}
  .hero-image{height:300px}
  .services-grid,.features-grid{grid-template-columns:repeat(2,1fr)}
+ .option-grid{grid-template-columns:repeat(2,1fr)}
  .footer-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:540px){
  .logo{font-size:19px}
  .nav{min-height:66px}
  .nav-actions .btn{padding:9px 11px;font-size:12px}
- .hero-grid{gap:25px}
  .hero-image{height:245px}
- .role-grid,.services-grid,.features-grid,.steps,.contact-grid,.footer-grid{grid-template-columns:1fr}
- .role-card{padding:18px}
+ .choice-grid{grid-template-columns:1fr}
+ .choice-card{min-height:130px;padding:22px}
+ .choice-card h3{font-size:22px}
+ .option-grid,.services-grid,.features-grid,.steps,.contact-grid,.footer-grid{grid-template-columns:1fr}
  .section{padding:55px 0}
  .about-grid img{height:250px}
  .footer-bottom{display:block}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -147,12 +187,13 @@ body.ar .emergency{right:auto;left:18px}
   </nav>
   <div class="nav-actions">
    <button class="lang-btn" id="languageToggle">العربية</button>
-   <button class="btn btn-primary" onclick="showAuth('patient')" data-en="Sign In" data-ar="تسجيل الدخول">Sign In</button>
+   <button class="btn btn-primary" onclick="showAuth()" data-en="Sign In" data-ar="تسجيل الدخول">Sign In</button>
   </div>
  </div>
 </header>
 
 <main>
+
 <section class="hero">
  <div class="container hero-grid">
   <div>
@@ -174,21 +215,54 @@ body.ar .emergency{right:auto;left:18px}
  </div>
 </section>
 
-<section class="role-section" id="choose">
+<section class="choice-section" id="choose">
  <div class="container">
   <div class="section-heading">
    <div class="eyebrow" data-en="WELCOME TO CARE MATCH" data-ar="أهلاً بك في كير ماتش">WELCOME TO CARE MATCH</div>
-   <h2 data-en="How can we help you today?" data-ar="كيف يمكننا مساعدتك اليوم؟">How can we help you today?</h2>
-   <p data-en="Choose how you would like to use Care Match." data-ar="اختر كيف تريد استخدام كير ماتش.">Choose how you would like to use Care Match.</p>
+   <h2 data-en="What brings you to Care Match?" data-ar="كيف يمكننا مساعدتك اليوم؟">What brings you to Care Match?</h2>
+   <p data-en="Choose one of the options below to get started." data-ar="اختر أحد الخيارات التالية للبدء.">Choose one of the options below to get started.</p>
   </div>
-  <div class="role-grid">
-   <div class="role-card" onclick="showAuth('patient')">
-    <div><h3 data-en="I NEED CARE" data-ar="أحتاج إلى رعاية">I NEED CARE</h3><p data-en="Find nurses, doctors and healthcare services." data-ar="ابحث عن ممرضين وأطباء وخدمات صحية.">Find nurses, doctors and healthcare services.</p></div>
-    <div class="role-icon">🩺</div>
+
+  <div class="choice-grid">
+   <button class="choice-card need-card" onclick="openChoices('care')">
+    <div>
+     <h3 data-en="I NEED CARE" data-ar="أحتاج إلى رعاية">I NEED CARE</h3>
+     <p data-en="Find healthcare professionals and medical products." data-ar="ابحث عن مختصين صحيين ومستلزمات طبية.">Find healthcare professionals and medical products.</p>
+    </div>
+    <span class="big-icon">🩺</span>
+   </button>
+
+   <button class="choice-card work-card" onclick="openChoices('work')">
+    <div>
+     <h3 data-en="I WANT TO WORK" data-ar="أريد العمل وتقديم الرعاية">I WANT TO WORK</h3>
+     <p data-en="Join Care Match as a healthcare professional or seller." data-ar="انضم إلى كير ماتش كمختص صحي أو بائع.">Join Care Match as a healthcare professional or seller.</p>
+    </div>
+    <span class="big-icon">👩‍⚕️</span>
+   </button>
+  </div>
+
+  <div class="option-panel" id="care-options">
+   <h3 data-en="What kind of care do you need?" data-ar="ما نوع الرعاية التي تحتاجها؟">What kind of care do you need?</h3>
+   <p data-en="Choose the service you are looking for." data-ar="اختر الخدمة التي تبحث عنها.">Choose the service you are looking for.</p>
+   <div class="option-grid">
+    <button class="option-card" onclick="chooseCare('doctor')"><span class="option-icon">👨‍⚕️</span><strong data-en="I need a Doctor" data-ar="أحتاج إلى طبيب">I need a Doctor</strong></button>
+    <button class="option-card" onclick="chooseCare('nurse')"><span class="option-icon">🩺</span><strong data-en="I need a Nurse" data-ar="أحتاج إلى ممرض">I need a Nurse</strong></button>
+    <button class="option-card" onclick="chooseCare('practical_nurse')"><span class="option-icon">💙</span><strong data-en="I need a Practical Nurse" data-ar="أحتاج إلى ممرض مجاز عملياً">I need a Practical Nurse</strong></button>
+    <button class="option-card" onclick="chooseCare('physiotherapist')"><span class="option-icon">🦵</span><strong data-en="I need Physiotherapy" data-ar="أحتاج إلى علاج فيزيائي">I need Physiotherapy</strong></button>
+    <button class="option-card" onclick="chooseCare('medical_products')"><span class="option-icon">🦽</span><strong data-en="Buy Medical Products" data-ar="شراء مستلزمات طبية">Buy Medical Products</strong></button>
    </div>
-   <div class="role-card" onclick="showAuth('provider')">
-    <div><h3 data-en="I WANT TO WORK" data-ar="أريد العمل وتقديم الرعاية">I WANT TO WORK</h3><p data-en="Join as a nurse, caregiver or healthcare professional." data-ar="انضم كممرض أو مقدم رعاية أو مختص صحي.">Join as a nurse, caregiver or healthcare professional.</p></div>
-    <div class="role-icon">👩‍⚕️</div>
+  </div>
+
+  <div class="option-panel" id="work-options">
+   <h3 data-en="How would you like to join?" data-ar="بأي صفة تريد الانضمام؟">How would you like to join?</h3>
+   <p data-en="Choose your professional role or business type." data-ar="اختر اختصاصك أو نوع نشاطك التجاري.">Choose your professional role or business type.</p>
+   <div class="option-grid">
+    <button class="option-card" onclick="chooseWork('nurse')"><span class="option-icon">👩‍⚕️</span><strong data-en="I'm a Nurse" data-ar="أنا ممرض / ممرضة">I'm a Nurse</strong></button>
+    <button class="option-card" onclick="chooseWork('practical_nurse')"><span class="option-icon">🩺</span><strong data-en="I'm a Practical Nurse" data-ar="أنا ممرض مجاز عملياً">I'm a Practical Nurse</strong></button>
+    <button class="option-card" onclick="chooseWork('doctor')"><span class="option-icon">👨‍⚕️</span><strong data-en="I'm a Doctor" data-ar="أنا طبيب">I'm a Doctor</strong></button>
+    <button class="option-card" onclick="chooseWork('physiotherapist')"><span class="option-icon">🏃</span><strong data-en="I'm a Physiotherapist" data-ar="أنا أخصائي علاج فيزيائي">I'm a Physiotherapist</strong></button>
+    <button class="option-card" onclick="chooseWork('business')"><span class="option-icon">🏥</span><strong data-en="I'm a Business" data-ar="لدي مؤسسة / شركة">I'm a Business</strong><small data-en="Clinic, center or healthcare business" data-ar="عيادة أو مركز أو مؤسسة صحية">Clinic, center or healthcare business</small></button>
+    <button class="option-card" onclick="chooseWork('seller')"><span class="option-icon">🛍️</span><strong data-en="I'm a Seller" data-ar="أنا بائع">I'm a Seller</strong><small data-en="Medical products and equipment" data-ar="مستلزمات ومعدات طبية">Medical products and equipment</small></button>
    </div>
   </div>
  </div>
@@ -199,27 +273,29 @@ body.ar .emergency{right:auto;left:18px}
   <div class="auth-card">
    <h2 id="auth-title">Welcome to Care Match</h2>
    <p id="auth-description">Create your account or sign in to continue.</p>
+
    <div class="form-group" id="name-group">
     <label data-en="Full Name" data-ar="الاسم الكامل">Full Name</label>
     <input id="full-name" type="text" autocomplete="name" placeholder="Your full name">
    </div>
+
    <div class="form-group">
     <label data-en="Email Address" data-ar="البريد الإلكتروني">Email Address</label>
     <input id="email" type="email" autocomplete="email" placeholder="name@example.com">
    </div>
+
    <div class="form-group">
     <label data-en="Password" data-ar="كلمة المرور">Password</label>
     <input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters">
    </div>
+
    <div class="auth-actions">
     <button class="btn btn-primary" id="signup-button" onclick="signUp()" data-en="Create Account" data-ar="إنشاء حساب">Create Account</button>
     <button class="btn btn-dark" id="login-button" onclick="signIn()" data-en="Sign In" data-ar="تسجيل الدخول">Sign In</button>
    </div>
+
    <div class="auth-message" id="auth-message"></div>
-   <div class="auth-switch">
-    <span data-en="Already have an account? Use Sign In." data-ar="لديك حساب بالفعل؟ استخدم تسجيل الدخول.">Already have an account? Use Sign In.</span>
-   </div>
-   <div class="notice" data-en="Your account is the first step. Service booking and provider dashboards are still being developed." data-ar="إنشاء الحساب هو الخطوة الأولى. نظام حجز الخدمات ولوحات المستخدمين لا يزال قيد التطوير.">Your account is the first step. Service booking and provider dashboards are still being developed.</div>
+   <div class="notice" data-en="After creating an account, your professional or care profile will need additional details. Service booking and matching features are still being developed." data-ar="بعد إنشاء الحساب، سنطلب تفاصيل إضافية عن ملفك المهني أو طلب الرعاية. نظام الحجز والمطابقة لا يزال قيد التطوير.">After creating an account, your professional or care profile will need additional details. Service booking and matching features are still being developed.</div>
   </div>
  </div>
 </section>
@@ -231,29 +307,41 @@ body.ar .emergency{right:auto;left:18px}
    <h2 data-en="Healthcare services in one place" data-ar="خدمات الرعاية الصحية في مكان واحد">Healthcare services in one place</h2>
    <p data-en="Explore the care and healthcare options you may need." data-ar="اكتشف خيارات الرعاية والخدمات الصحية التي قد تحتاجها.">Explore the care and healthcare options you may need.</p>
   </div>
+
   <div class="services-grid">
    <article class="service-card">
     <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=85" alt="Nurse providing care">
     <div class="service-content">
      <h3 data-en="Nursing & Caregiving" data-ar="التمريض وتقديم الرعاية">Nursing & Caregiving</h3>
-     <p data-en="Find nurses and nurse assistants for care at home." data-ar="اعثر على ممرضين ومساعدي تمريض لتقديم الرعاية في المنزل.">Find nurses and nurse assistants for care at home.</p>
-     <button class="btn btn-dark" onclick="enterService('nursing')" data-en="Explore Nursing" data-ar="اكتشف التمريض">Explore Nursing</button>
+     <p data-en="Find nurses and practical nurses for care at home." data-ar="اعثر على ممرضين وممرضين مجازين عملياً لتقديم الرعاية في المنزل.">Find nurses and practical nurses for care at home.</p>
+     <button class="btn btn-dark" onclick="chooseCare('nurse')" data-en="Explore Nursing" data-ar="اكتشف خدمات التمريض">Explore Nursing</button>
     </div>
    </article>
+
    <article class="service-card">
     <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=900&q=85" alt="Doctor">
     <div class="service-content">
      <h3 data-en="Doctors & Appointments" data-ar="الأطباء والمواعيد">Doctors & Appointments</h3>
      <p data-en="Discover healthcare professionals and appointment options." data-ar="اكتشف الأطباء وخيارات حجز المواعيد.">Discover healthcare professionals and appointment options.</p>
-     <button class="btn btn-dark" onclick="enterService('doctors')" data-en="Find a Doctor" data-ar="ابحث عن طبيب">Find a Doctor</button>
+     <button class="btn btn-dark" onclick="chooseCare('doctor')" data-en="Find a Doctor" data-ar="ابحث عن طبيب">Find a Doctor</button>
     </div>
    </article>
+
+   <article class="service-card">
+    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=85" alt="Physiotherapy and rehabilitation session">
+    <div class="service-content">
+     <h3 data-en="Physiotherapy & Rehabilitation" data-ar="العلاج الفيزيائي وإعادة التأهيل">Physiotherapy & Rehabilitation</h3>
+     <p data-en="Connect with physiotherapists for rehabilitation and recovery sessions." data-ar="تواصل مع أخصائيي العلاج الفيزيائي لجلسات إعادة التأهيل والتعافي.">Connect with physiotherapists for rehabilitation and recovery sessions.</p>
+     <button class="btn btn-dark" onclick="chooseCare('physiotherapist')" data-en="Find Physiotherapy" data-ar="ابحث عن علاج فيزيائي">Find Physiotherapy</button>
+    </div>
+   </article>
+
    <article class="service-card">
     <img src="https://images.unsplash.com/photo-1585435557343-3b092031a831?auto=format&fit=crop&w=900&q=85" alt="Medical supplies">
     <div class="service-content">
      <h3 data-en="Medical Supplies" data-ar="المستلزمات الطبية">Medical Supplies</h3>
      <p data-en="Explore medical equipment and supplies for sale or rent." data-ar="اكتشف المعدات والمستلزمات الطبية للبيع أو للإيجار.">Explore medical equipment and supplies for sale or rent.</p>
-     <button class="btn btn-dark" onclick="enterService('supplies')" data-en="Explore Supplies" data-ar="اكتشف المستلزمات">Explore Supplies</button>
+     <button class="btn btn-dark" onclick="chooseCare('medical_products')" data-en="Explore Supplies" data-ar="اكتشف المستلزمات">Explore Supplies</button>
     </div>
    </article>
   </div>
@@ -282,8 +370,8 @@ body.ar .emergency{right:auto;left:18px}
    <h2 data-en="Getting started is simple" data-ar="البدء سهل وبسيط">Getting started is simple</h2>
   </div>
   <div class="steps">
-   <div class="step"><div class="step-number">1</div><h3 data-en="Create an Account" data-ar="أنشئ حساباً">Create an Account</h3><p data-en="Join as someone looking for care or a healthcare provider." data-ar="انضم كمحتاج للرعاية أو كمقدم خدمة صحية.">Join as someone looking for care or a healthcare provider.</p></div>
-   <div class="step"><div class="step-number">2</div><h3 data-en="Explore Options" data-ar="اكتشف الخيارات">Explore Options</h3><p data-en="Discover healthcare services and available professionals." data-ar="اكتشف الخدمات الصحية والمختصين المتاحين.">Discover healthcare services and available professionals.</p></div>
+   <div class="step"><div class="step-number">1</div><h3 data-en="Choose Your Path" data-ar="اختر طريقك">Choose Your Path</h3><p data-en="Join as someone looking for care or as a provider." data-ar="انضم كمحتاج للرعاية أو كمقدم خدمة.">Join as someone looking for care or as a provider.</p></div>
+   <div class="step"><div class="step-number">2</div><h3 data-en="Create Your Account" data-ar="أنشئ حسابك">Create Your Account</h3><p data-en="Register and complete the information required for your profile." data-ar="سجّل وأكمل المعلومات المطلوبة لملفك الشخصي.">Register and complete the information required for your profile.</p></div>
    <div class="step"><div class="step-number">3</div><h3 data-en="Connect" data-ar="تواصل">Connect</h3><p data-en="Move toward the care or professional opportunity you need." data-ar="تقدّم نحو الرعاية أو فرصة العمل التي تحتاجها.">Move toward the care or professional opportunity you need.</p></div>
   </div>
  </div>
@@ -295,7 +383,7 @@ body.ar .emergency{right:auto;left:18px}
   <div>
    <div class="eyebrow" data-en="ABOUT CARE MATCH" data-ar="عن كير ماتش">ABOUT CARE MATCH</div>
    <h2 data-en="Making healthcare connections easier." data-ar="نجعل التواصل في مجال الرعاية الصحية أسهل.">Making healthcare connections easier.</h2>
-   <p data-en="Care Match is being built to connect people who need healthcare services with nurses, doctors and healthcare providers. Our goal is to make finding care more organized, accessible and transparent." data-ar="يتم تطوير كير ماتش لربط الأشخاص الذين يحتاجون إلى خدمات صحية بالممرضين والأطباء ومقدمي الرعاية. هدفنا جعل العثور على الرعاية أكثر تنظيماً وسهولة ووضوحاً.">Care Match is being built to connect people who need healthcare services with nurses, doctors and healthcare providers. Our goal is to make finding care more organized, accessible and transparent.</p>
+   <p data-en="Care Match is being built to connect people who need healthcare services with nurses, doctors, physiotherapists and healthcare providers. Our goal is to make finding care more organized, accessible and transparent." data-ar="يتم تطوير كير ماتش لربط الأشخاص الذين يحتاجون إلى خدمات صحية بالممرضين والأطباء وأخصائيي العلاج الفيزيائي ومقدمي الرعاية. هدفنا جعل العثور على الرعاية أكثر تنظيماً وسهولة ووضوحاً.">Care Match is being built to connect people who need healthcare services with nurses, doctors, physiotherapists and healthcare providers. Our goal is to make finding care more organized, accessible and transparent.</p>
    <a href="#choose" class="btn btn-primary" data-en="Join Care Match" data-ar="انضم إلى كير ماتش">Join Care Match</a>
   </div>
  </div>
@@ -305,7 +393,7 @@ body.ar .emergency{right:auto;left:18px}
  <div class="container">
   <h2 data-en="The right care starts here." data-ar="الرعاية المناسبة تبدأ من هنا.">The right care starts here.</h2>
   <p data-en="Join Care Match and be part of a more connected healthcare experience." data-ar="انضم إلى كير ماتش وكن جزءاً من تجربة رعاية صحية أكثر ترابطاً.">Join Care Match and be part of a more connected healthcare experience.</p>
-  <button class="btn btn-primary" onclick="showAuth('patient')" data-en="Get Started Today" data-ar="ابدأ اليوم">Get Started Today</button>
+  <a href="#choose" class="btn btn-primary" data-en="Get Started Today" data-ar="ابدأ اليوم">Get Started Today</a>
  </div>
 </section>
 
@@ -322,21 +410,44 @@ body.ar .emergency{right:auto;left:18px}
   </div>
  </div>
 </section>
+
 </main>
 
 <footer>
  <div class="container">
   <div class="footer-grid">
-   <div><a class="logo" href="#">Care<span>Match</span></a><p data-en="Better care. Closer to you. Connecting people with healthcare services and professionals." data-ar="رعاية أفضل. أقرب إليك. نربط الأشخاص بالخدمات الصحية والمختصين.">Better care. Closer to you. Connecting people with healthcare services and professionals.</p></div>
-   <div><h3 data-en="Explore" data-ar="استكشف">Explore</h3><div class="footer-links"><a href="#services" data-en="Services" data-ar="الخدمات">Services</a><a href="#how" data-en="How It Works" data-ar="كيف نعمل">How It Works</a><a href="#about" data-en="About Us" data-ar="من نحن">About Us</a></div></div>
-   <div><h3 data-en="Information" data-ar="معلومات">Information</h3><div class="footer-links"><a href="#contact" data-en="Contact" data-ar="تواصل معنا">Contact</a><a href="#privacy" data-en="Privacy" data-ar="الخصوصية">Privacy</a><a href="#terms" data-en="Terms" data-ar="الشروط">Terms</a></div></div>
+   <div>
+    <a class="logo" href="#">Care<span>Match</span></a>
+    <p data-en="Better care. Closer to you. Connecting people with healthcare services and professionals." data-ar="رعاية أفضل. أقرب إليك. نربط الأشخاص بالخدمات الصحية والمختصين.">Better care. Closer to you. Connecting people with healthcare services and professionals.</p>
+   </div>
+   <div>
+    <h3 data-en="Explore" data-ar="استكشف">Explore</h3>
+    <div class="footer-links">
+     <a href="#services" data-en="Services" data-ar="الخدمات">Services</a>
+     <a href="#how" data-en="How It Works" data-ar="كيف نعمل">How It Works</a>
+     <a href="#about" data-en="About Us" data-ar="من نحن">About Us</a>
+    </div>
+   </div>
+   <div>
+    <h3 data-en="Information" data-ar="معلومات">Information</h3>
+    <div class="footer-links">
+     <a href="#contact" data-en="Contact" data-ar="تواصل معنا">Contact</a>
+     <a href="#privacy" data-en="Privacy" data-ar="الخصوصية">Privacy</a>
+     <a href="#terms" data-en="Terms" data-ar="الشروط">Terms</a>
+    </div>
+   </div>
   </div>
-  <div id="privacy" class="footer-bottom"><span data-en="Privacy: Personal information should be handled securely and only for appropriate platform purposes." data-ar="الخصوصية: يجب التعامل مع المعلومات الشخصية بأمان ولأغراض المنصة المناسبة فقط.">Privacy: Personal information should be handled securely and only for appropriate platform purposes.</span></div>
-  <div id="terms" class="footer-bottom"><span data-en="Terms: Care Match is under development. Service availability and features may change." data-ar="الشروط: كير ماتش قيد التطوير. قد تتغير الخدمات والميزات المتاحة.">Terms: Care Match is under development. Service availability and features may change.</span><span>© <span id="year"></span> Care Match</span></div>
+  <div id="privacy" class="footer-bottom">
+   <span data-en="Privacy: Personal information should be handled securely and only for appropriate platform purposes." data-ar="الخصوصية: يجب التعامل مع المعلومات الشخصية بأمان ولأغراض المنصة المناسبة فقط.">Privacy: Personal information should be handled securely and only for appropriate platform purposes.</span>
+  </div>
+  <div id="terms" class="footer-bottom">
+   <span data-en="Terms: Care Match is under development. Service availability and features may change." data-ar="الشروط: كير ماتش قيد التطوير. قد تتغير الخدمات والميزات المتاحة.">Terms: Care Match is under development. Service availability and features may change.</span>
+   <span>© <span id="year"></span> Care Match</span>
+  </div>
  </div>
 </footer>
 
-<button class="emergency" onclick="alert(document.body.classList.contains('ar')?'إذا كانت حالة طارئة، اتصل بخدمات الطوارئ المحلية فوراً.':'If this is an emergency, contact local emergency services immediately.')" data-en="🚨 Emergency" data-ar="🚨 حالة طارئة">🚨 Emergency</button>
+<button class="emergency" onclick="showEmergency()" data-en="🚨 Emergency" data-ar="🚨 حالة طارئة">🚨 Emergency</button>
 
 <script>
 const SUPABASE_URL = "https://zbefforavtrnjdvubyrp.supabase.co";
@@ -347,109 +458,148 @@ const supabaseClient = window.supabase.createClient(
  SUPABASE_ANON_KEY
 );
 
-let careMatchRole = "patient";
 let currentLanguage = "en";
+let selectedRole = "patient";
+let selectedType = "";
+let selectedIntent = "";
 let authMode = "signup";
 
-function showAuth(role){
- careMatchRole = role || "patient";
+function openChoices(type){
+ document.getElementById("care-options").classList.remove("show");
+ document.getElementById("work-options").classList.remove("show");
+
+ const panel = document.getElementById(type + "-options");
+ panel.classList.add("show");
+ panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function chooseCare(type){
+ selectedRole = "patient";
+ selectedType = type;
+ selectedIntent = "need_care";
+ showAuth();
+}
+
+function chooseWork(type){
+ selectedRole = "provider";
+ selectedType = type;
+ selectedIntent = "offer_services";
+ showAuth();
+}
+
+function showAuth(){
  authMode = "signup";
  document.getElementById("auth-section").classList.add("show");
  document.getElementById("auth-section").scrollIntoView({behavior:"smooth"});
- document.getElementById("auth-title").textContent =
- currentLanguage==="ar" ? "مرحباً بك في كير ماتش" : "Welcome to Care Match";
- document.getElementById("auth-description").textContent =
- currentLanguage==="ar" ? "أنشئ حسابك أو سجّل الدخول للمتابعة." : "Create your account or sign in to continue.";
- document.getElementById("name-group").classList.remove("hidden");
- document.getElementById("auth-message").textContent="";
-}
+ document.getElementById("auth-message").textContent = "";
 
-function enterService(service){
- careMatchRole = "patient";
- showAuth("patient");
- const message = currentLanguage==="ar"
- ? "سجّل الدخول أولاً. صفحة هذه الخدمة لا تزال قيد التطوير."
- : "Please sign in first. This service page is still being developed.";
- document.getElementById("auth-message").textContent=message;
+ const title = document.getElementById("auth-title");
+ const description = document.getElementById("auth-description");
+
+ if(currentLanguage === "ar"){
+  title.textContent = "مرحباً بك في كير ماتش";
+  description.textContent = "أنشئ حسابك أو سجّل الدخول للمتابعة.";
+ }else{
+  title.textContent = "Welcome to Care Match";
+  description.textContent = "Create your account or sign in to continue.";
+ }
 }
 
 async function signUp(){
- const name=document.getElementById("full-name").value.trim();
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
- const message=document.getElementById("auth-message");
+ const name = document.getElementById("full-name").value.trim();
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+ const message = document.getElementById("auth-message");
 
- if(!name || !email || password.length<6){
-  message.textContent=currentLanguage==="ar"
-  ?"أدخل الاسم والبريد الإلكتروني وكلمة مرور من 6 أحرف على الأقل."
-  :"Enter your name, email and a password with at least 6 characters.";
+ if(!name || !email || password.length < 6){
+  message.textContent = currentLanguage === "ar"
+   ? "أدخل الاسم والبريد الإلكتروني وكلمة مرور من 6 أحرف على الأقل."
+   : "Enter your name, email and a password with at least 6 characters.";
   return;
  }
 
- message.textContent=currentLanguage==="ar"?"جارٍ إنشاء الحساب...":"Creating your account...";
+ message.textContent = currentLanguage === "ar"
+  ? "جارٍ إنشاء الحساب..."
+  : "Creating your account...";
 
  try{
-  const {data,error}=await supabaseClient.auth.signUp({
-   email:email,
-   password:password,
+  const {data,error} = await supabaseClient.auth.signUp({
+   email: email,
+   password: password,
    options:{
     data:{
-     full_name:name,
-     role:careMatchRole
+     full_name: name,
+     role: selectedRole,
+     professional_type: selectedRole === "provider" ? selectedType : null,
+     care_interest: selectedRole === "patient" ? selectedType : null,
+     signup_intent: selectedIntent
     }
    }
   });
+
   if(error) throw error;
 
-  message.textContent=currentLanguage==="ar"
-  ?"تم إرسال طلب إنشاء الحساب. افحص بريدك الإلكتروني إذا طُلب منك تأكيده."
-  :"Signup request submitted. Check your email if confirmation is required.";
+  message.textContent = currentLanguage === "ar"
+   ? "تم إرسال طلب إنشاء الحساب. افحص بريدك الإلكتروني إذا طُلب منك تأكيده."
+   : "Signup request submitted. Check your email if confirmation is required.";
+
  }catch(error){
-  message.textContent=error.message;
+  message.textContent = error.message;
  }
 }
 
 async function signIn(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
- const message=document.getElementById("auth-message");
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+ const message = document.getElementById("auth-message");
 
  if(!email || !password){
-  message.textContent=currentLanguage==="ar"?"أدخل البريد الإلكتروني وكلمة المرور.":"Enter your email and password.";
+  message.textContent = currentLanguage === "ar"
+   ? "أدخل البريد الإلكتروني وكلمة المرور."
+   : "Enter your email and password.";
   return;
  }
 
- message.textContent=currentLanguage==="ar"?"جارٍ تسجيل الدخول...":"Signing in...";
+ message.textContent = currentLanguage === "ar"
+  ? "جارٍ تسجيل الدخول..."
+  : "Signing in...";
 
  try{
-  const {data,error}=await supabaseClient.auth.signInWithPassword({
-   email:email,
-   password:password
+  const {data,error} = await supabaseClient.auth.signInWithPassword({
+   email: email,
+   password: password
   });
+
   if(error) throw error;
 
-  message.textContent=currentLanguage==="ar"
-  ?"تم تسجيل الدخول بنجاح. صفحات الخدمات قيد التطوير."
-  :"Signed in successfully. Service pages are still being developed.";
+  message.textContent = currentLanguage === "ar"
+   ? "تم تسجيل الدخول بنجاح. نظام الخدمات قيد التطوير."
+   : "Signed in successfully. Service features are still being developed.";
+
  }catch(error){
-  message.textContent=error.message;
+  message.textContent = error.message;
  }
 }
 
-document.getElementById("languageToggle").addEventListener("click",()=>{
- currentLanguage=currentLanguage==="en"?"ar":"en";
- document.body.classList.toggle("ar",currentLanguage==="ar");
- document.documentElement.lang=currentLanguage;
+function showEmergency(){
+ alert(currentLanguage === "ar"
+  ? "إذا كانت حالة طارئة، اتصل بخدمات الطوارئ المحلية فوراً."
+  : "If this is an emergency, contact local emergency services immediately.");
+}
 
- document.querySelectorAll("[data-en]").forEach(element=>{
-  element.innerHTML=element.getAttribute("data-"+currentLanguage);
+document.getElementById("languageToggle").addEventListener("click",function(){
+ currentLanguage = currentLanguage === "en" ? "ar" : "en";
+ document.body.classList.toggle("ar",currentLanguage === "ar");
+ document.documentElement.lang = currentLanguage;
+
+ document.querySelectorAll("[data-en]").forEach(function(element){
+  element.innerHTML = element.getAttribute("data-" + currentLanguage);
  });
 
- document.getElementById("languageToggle").textContent=
- currentLanguage==="en"?"العربية":"English";
+ this.textContent = currentLanguage === "en" ? "العربية" : "English";
 });
 
-document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
